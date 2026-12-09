@@ -209,10 +209,8 @@
           </p>
 
           <form
-            class="mt-8 grid min-w-0 grid-cols-1 gap-4 md:grid-cols-2 md:gap-6"
-            action="mailto:maisternia@biserna.ua"
-            method="post"
-            enctype="text/plain"
+            id="feedbackForm"
+            class="mx-auto mt-8 grid w-full max-w-7xl min-w-0 grid-cols-1 gap-4 md:grid-cols-2 md:gap-6"
           >
             <div class="flex min-w-0 flex-col gap-4">
               <fieldset class="min-w-0 rounded-xl border border-[#eaeaeF] p-4 sm:p-6">
@@ -221,9 +219,11 @@
                 <div>
                   <label class="mb-2 block text-sm font-semibold" for="product">Тип прикраси</label>
                   <select
-                    class="min-h-12 w-full rounded-xl border border-[#8e8e93] bg-white px-4 text-base focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#cc0033] focus-visible:ring-2 focus-visible:ring-[#cc0033] focus-visible:ring-offset-2"
+                    class="min-h-12 w-full rounded-xl border border-[#eaeaeF] bg-white px-4 text-base text-[#1a1a1e] transition-colors duration-200 hover:border-[#8e8e93] focus:border-[#cc0033] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#cc0033] focus-visible:ring-2 focus-visible:ring-[#cc0033] focus-visible:ring-offset-2 aria-[invalid=true]:border-[#cc0033] aria-[invalid=true]:bg-[#fff6f8] aria-[invalid=true]:ring-2 aria-[invalid=true]:ring-[#cc0033] data-[state=success]:border-[#5a5a65] data-[state=success]:bg-[#f9f9fb] data-[state=success]:ring-2 data-[state=success]:ring-[#5a5a65]"
                     id="product"
                     name="Тип прикраси"
+                    aria-describedby="product-error"
+                    aria-invalid="false"
                     required
                   >
                     <option value="Ґердан">Ґердан</option>
@@ -231,11 +231,12 @@
                     <option value="Криза">Криза</option>
                     <option value="Браслет">Браслет</option>
                   </select>
+                  <p id="product-error" class="mt-1 min-h-5 text-sm text-[#cc0033] data-[state=success]:text-[#1a1a1e]" aria-live="polite"></p>
                 </div>
                 <div>
                   <label class="mb-2 block text-sm font-semibold" for="length">Розмір / довжина (см)</label>
                   <input
-                    class="min-h-12 w-full rounded-xl border border-[#8e8e93] bg-white px-4 text-base focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#cc0033] focus-visible:ring-2 focus-visible:ring-[#cc0033] focus-visible:ring-offset-2"
+                    class="min-h-12 w-full rounded-xl border border-[#eaeaeF] bg-white px-4 text-base text-[#1a1a1e] transition-colors duration-200 hover:border-[#8e8e93] focus:border-[#cc0033] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#cc0033] focus-visible:ring-2 focus-visible:ring-[#cc0033] focus-visible:ring-offset-2 aria-[invalid=true]:border-[#cc0033] aria-[invalid=true]:bg-[#fff6f8] aria-[invalid=true]:ring-2 aria-[invalid=true]:ring-[#cc0033] data-[state=success]:border-[#5a5a65] data-[state=success]:bg-[#f9f9fb] data-[state=success]:ring-2 data-[state=success]:ring-[#5a5a65]"
                     id="length"
                     name="Розмір (см)"
                     type="number"
@@ -243,25 +244,29 @@
                     max="100"
                     value="20"
                     inputmode="numeric"
+                    aria-describedby="length-error"
+                    aria-invalid="false"
                     required
                   >
+                  <p id="length-error" class="mt-1 min-h-5 text-sm text-[#cc0033] data-[state=success]:text-[#1a1a1e]" aria-live="polite"></p>
                 </div>
-                <fieldset>
+                <fieldset aria-describedby="complexity-error">
                   <legend class="mb-2 block text-sm font-semibold">Складність орнаменту</legend>
                   <div class="space-y-2">
-                    <label class="flex min-h-11 items-center gap-3 rounded-lg px-2">
-                      <input class="h-5 w-5 accent-[#cc0033] focus-visible:ring-2 focus-visible:ring-[#cc0033] focus-visible:ring-offset-2" type="radio" name="Складність" value="Проста" checked>
+                    <label class="flex min-h-11 items-center gap-3 rounded-lg px-2" for="complexity-simple">
+                      <input id="complexity-simple" class="h-5 w-5 accent-[#cc0033] transition-shadow focus-visible:ring-2 focus-visible:ring-[#cc0033] focus-visible:ring-offset-2 aria-[invalid=true]:outline aria-[invalid=true]:outline-2 aria-[invalid=true]:outline-[#cc0033] data-[state=success]:accent-[#5a5a65]" type="radio" name="Складність" value="Проста" aria-describedby="complexity-error" aria-invalid="false" checked>
                       <span>Проста — лаконічний візерунок</span>
                     </label>
-                    <label class="flex min-h-11 items-center gap-3 rounded-lg px-2">
-                      <input class="h-5 w-5 accent-[#cc0033] focus-visible:ring-2 focus-visible:ring-[#cc0033] focus-visible:ring-offset-2" type="radio" name="Складність" value="Середня">
+                    <label class="flex min-h-11 items-center gap-3 rounded-lg px-2" for="complexity-medium">
+                      <input id="complexity-medium" class="h-5 w-5 accent-[#cc0033] transition-shadow focus-visible:ring-2 focus-visible:ring-[#cc0033] focus-visible:ring-offset-2 aria-[invalid=true]:outline aria-[invalid=true]:outline-2 aria-[invalid=true]:outline-[#cc0033] data-[state=success]:accent-[#5a5a65]" type="radio" name="Складність" value="Середня" aria-describedby="complexity-error" aria-invalid="false">
                       <span>Середня — деталізований орнамент</span>
                     </label>
-                    <label class="flex min-h-11 items-center gap-3 rounded-lg px-2">
-                      <input class="h-5 w-5 accent-[#cc0033] focus-visible:ring-2 focus-visible:ring-[#cc0033] focus-visible:ring-offset-2" type="radio" name="Складність" value="Висока">
+                    <label class="flex min-h-11 items-center gap-3 rounded-lg px-2" for="complexity-high">
+                      <input id="complexity-high" class="h-5 w-5 accent-[#cc0033] transition-shadow focus-visible:ring-2 focus-visible:ring-[#cc0033] focus-visible:ring-offset-2 aria-[invalid=true]:outline aria-[invalid=true]:outline-2 aria-[invalid=true]:outline-[#cc0033] data-[state=success]:accent-[#5a5a65]" type="radio" name="Складність" value="Висока" aria-describedby="complexity-error" aria-invalid="false">
                       <span>Висока — індивідуальний складний візерунок</span>
                     </label>
                   </div>
+                  <p id="complexity-error" class="mt-1 min-h-5 text-sm text-[#cc0033] data-[state=success]:text-[#1a1a1e]" aria-live="polite"></p>
                 </fieldset>
                 </div>
               </fieldset>
@@ -277,54 +282,110 @@
               </section>
             </div>
 
-            <fieldset class="min-w-0 rounded-xl border border-[#eaeaeF] p-4 sm:p-6">
+            <fieldset class="min-w-0 rounded-xl border border-[#eaeaeF] p-4 sm:p-6" aria-describedby="contact-method-hint contact-method-error">
                 <legend class="px-2 font-['Cormorant_Garamond',Georgia,serif] text-2xl font-bold">Куди надіслати відповідь</legend>
                 <div class="mt-3 space-y-4">
                   <div>
-                    <label class="mb-2 block text-sm font-semibold" for="customer-name">Ваше ім’я</label>
+                    <label class="mb-2 block text-sm font-semibold" for="username">Ваше ім’я</label>
                     <input
-                      class="min-h-12 w-full rounded-xl border border-[#8e8e93] bg-white px-4 text-base focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#cc0033] focus-visible:ring-2 focus-visible:ring-[#cc0033] focus-visible:ring-offset-2"
-                      id="customer-name"
-                      name="Ім’я"
+                      class="min-h-12 w-full rounded-xl border border-[#eaeaeF] bg-white px-4 text-base text-[#1a1a1e] transition-colors duration-200 hover:border-[#8e8e93] focus:border-[#cc0033] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#cc0033] focus-visible:ring-2 focus-visible:ring-[#cc0033] focus-visible:ring-offset-2 aria-[invalid=true]:border-[#cc0033] aria-[invalid=true]:bg-[#fff6f8] aria-[invalid=true]:ring-2 aria-[invalid=true]:ring-[#cc0033] data-[state=success]:border-[#5a5a65] data-[state=success]:bg-[#f9f9fb] data-[state=success]:ring-2 data-[state=success]:ring-[#5a5a65]"
+                      id="username"
+                      name="username"
                       type="text"
                       autocomplete="name"
+                      maxlength="50"
+                      aria-describedby="username-error"
+                      aria-invalid="false"
                       required
                     >
+                    <p id="username-error" class="mt-1 min-h-5 text-sm text-[#cc0033] data-[state=success]:text-[#1a1a1e]" aria-live="polite"><svg data-success-icon class="mr-1 hidden h-4 w-4 align-[-3px] text-[#1a1a1e]" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="m4 10 4 4 8-8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-message></span></p>
                   </div>
                   <div>
-                    <label class="mb-2 block text-sm font-semibold" for="customer-contact">Телефон або email</label>
+                    <label class="mb-2 block text-sm font-semibold" for="email">Email</label>
                     <input
-                      class="min-h-12 w-full rounded-xl border border-[#eaeaeF] bg-white px-4 text-base focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#cc0033] focus-visible:ring-2 focus-visible:ring-[#cc0033] focus-visible:ring-offset-2"
-                      id="customer-contact"
-                      name="Контакт для відповіді"
-                      type="text"
+                      class="min-h-12 w-full rounded-xl border border-[#eaeaeF] bg-white px-4 text-base text-[#1a1a1e] transition-colors duration-200 hover:border-[#8e8e93] focus:border-[#cc0033] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#cc0033] focus-visible:ring-2 focus-visible:ring-[#cc0033] focus-visible:ring-offset-2 aria-[invalid=true]:border-[#cc0033] aria-[invalid=true]:bg-[#fff6f8] aria-[invalid=true]:ring-2 aria-[invalid=true]:ring-[#cc0033] data-[state=success]:border-[#5a5a65] data-[state=success]:bg-[#f9f9fb] data-[state=success]:ring-2 data-[state=success]:ring-[#5a5a65]"
+                      id="email"
+                      name="email"
+                      type="email"
                       autocomplete="email"
-                      required
+                      maxlength="254"
+                      aria-describedby="contact-method-hint contact-method-error email-error"
+                      aria-invalid="false"
                     >
+                    <p id="email-error" class="mt-1 min-h-5 text-sm text-[#cc0033] data-[state=success]:text-[#1a1a1e]" aria-live="polite"><svg data-success-icon class="mr-1 hidden h-4 w-4 align-[-3px] text-[#1a1a1e]" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="m4 10 4 4 8-8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-message></span></p>
                   </div>
                   <div>
-                    <label class="mb-2 block text-sm font-semibold" for="customer-details">Побажання <span class="font-normal text-[#5a5a65]">(необов’язково)</span></label>
+                    <label class="mb-2 block text-sm font-semibold" for="phone">Телефон</label>
+                    <input
+                      class="min-h-12 w-full rounded-xl border border-[#eaeaeF] bg-white px-4 text-base text-[#1a1a1e] transition-colors duration-200 hover:border-[#8e8e93] focus:border-[#cc0033] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#cc0033] focus-visible:ring-2 focus-visible:ring-[#cc0033] focus-visible:ring-offset-2 aria-[invalid=true]:border-[#cc0033] aria-[invalid=true]:bg-[#fff6f8] aria-[invalid=true]:ring-2 aria-[invalid=true]:ring-[#cc0033] data-[state=success]:border-[#5a5a65] data-[state=success]:bg-[#f9f9fb] data-[state=success]:ring-2 data-[state=success]:ring-[#5a5a65]"
+                      id="phone"
+                      name="phone"
+                      type="tel"
+                      autocomplete="tel"
+                      maxlength="13"
+                      pattern="\+380[0-9]{9}"
+                      aria-describedby="contact-method-hint contact-method-error phone-error"
+                      aria-invalid="false"
+                    >
+                    <p id="phone-error" class="mt-1 min-h-5 text-sm text-[#cc0033] data-[state=success]:text-[#1a1a1e]" aria-live="polite"><svg data-success-icon class="mr-1 hidden h-4 w-4 align-[-3px] text-[#1a1a1e]" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="m4 10 4 4 8-8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-message></span></p>
+                  </div>
+                  <div>
+                    <label class="mb-2 block text-sm font-semibold" for="message">Повідомлення</label>
                     <textarea
-                      class="w-full rounded-xl border border-[#8e8e93] bg-white px-4 py-3 text-base placeholder:text-[#5a5a65] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#cc0033] focus-visible:ring-2 focus-visible:ring-[#cc0033] focus-visible:ring-offset-2"
-                      id="customer-details"
-                      name="Побажання"
-                      rows="3"
+                      class="min-h-32 w-full resize-y rounded-xl border border-[#eaeaeF] bg-white px-4 py-3 text-base text-[#1a1a1e] placeholder:text-[#5a5a65] transition-colors duration-200 hover:border-[#8e8e93] focus:border-[#cc0033] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#cc0033] focus-visible:ring-2 focus-visible:ring-[#cc0033] focus-visible:ring-offset-2 aria-[invalid=true]:border-[#cc0033] aria-[invalid=true]:bg-[#fff6f8] aria-[invalid=true]:ring-2 aria-[invalid=true]:ring-[#cc0033] data-[state=success]:border-[#5a5a65] data-[state=success]:bg-[#f9f9fb] data-[state=success]:ring-2 data-[state=success]:ring-[#5a5a65]"
+                      id="message"
+                      name="message"
+                      rows="5"
+                      data-maxlength="1000"
                       placeholder="Наприклад, бажані кольори або мотив"
+                      aria-describedby="message-hint message-error"
+                      aria-invalid="false"
+                      required
                     ></textarea>
+                    <p id="message-hint" class="mt-1 text-sm text-[#5a5a65]">Від 10 до 1000 символів.</p>
+                    <p id="message-error" class="mt-1 min-h-5 text-sm text-[#cc0033] data-[state=success]:text-[#1a1a1e]" aria-live="polite"><svg data-success-icon class="mr-1 hidden h-4 w-4 align-[-3px] text-[#1a1a1e]" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="m4 10 4 4 8-8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-message></span></p>
+                  </div>
+                  <p id="contact-method-hint" class="text-sm leading-6 text-[#5a5a65]">Заповніть email або телефон — достатньо одного способу зв’язку.</p>
+                  <p id="contact-method-error" class="min-h-5 text-sm text-[#cc0033] data-[state=success]:text-[#1a1a1e]" aria-live="polite"></p>
+                  <div>
+                    <div class="flex items-start gap-3">
+                      <input
+                        class="mt-0.5 h-6 w-6 shrink-0 accent-[#cc0033] transition-shadow focus-visible:ring-2 focus-visible:ring-[#cc0033] focus-visible:ring-offset-2 aria-[invalid=true]:outline aria-[invalid=true]:outline-2 aria-[invalid=true]:outline-[#cc0033] data-[state=success]:accent-[#5a5a65]"
+                        id="agreement"
+                        name="agreement"
+                        type="checkbox"
+                        value="Так"
+                        aria-describedby="agreement-error"
+                        aria-invalid="false"
+                        required
+                      >
+                      <label class="text-sm leading-6" for="agreement">Погоджуюся на обробку контактних даних для відповіді на запит.</label>
+                    </div>
+                    <p id="agreement-error" class="mt-1 min-h-5 text-sm text-[#cc0033] data-[state=success]:text-[#1a1a1e]" aria-live="polite"><svg data-success-icon class="mr-1 hidden h-4 w-4 align-[-3px] text-[#1a1a1e]" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="m4 10 4 4 8-8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-message></span></p>
                   </div>
                   <button
-                    class="flex min-h-12 w-full items-center justify-center rounded-xl bg-[#cc0033] px-6 py-3 font-semibold text-white transition-all duration-200 hover:-translate-y-1 hover:bg-[#a30029] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#cc0033] focus-visible:ring-2 focus-visible:ring-[#cc0033] focus-visible:ring-offset-2 design-shadow"
+                    id="submitButton"
+                    class="flex min-h-12 w-full items-center justify-center rounded-xl bg-[#cc0033] px-6 py-3 font-semibold text-white transition-all duration-200 hover:-translate-y-1 hover:bg-[#a30029] active:translate-y-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#cc0033] focus-visible:ring-4 focus-visible:ring-[#cc0033]/30 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 design-shadow"
                     type="submit"
+                    disabled
                   >
                     Надіслати заявку
                   </button>
+                  <p id="javascript-required-message" class="text-sm text-[#5a5a65]">Для використання форми увімкніть JavaScript. Дані автоматично не надсилаються.</p>
                   <p class="text-xs leading-5 text-[#5a5a65]">
-                    Надсилання відкриє вашу поштову програму з параметрами заявки. Надсилаючи форму, ви погоджуєтеся на обробку контактних даних для відповіді на запит.
+                    Це демонстраційна форма: перевірка відбувається у браузері, повідомлення не надсилається.
                   </p>
                 </div>
               </fieldset>
             </div>
           </form>
+          <dialog id="successModal" class="fixed inset-0 m-auto max-h-[calc(100vh-2rem)] w-[calc(100%-2rem)] max-w-lg overflow-y-auto rounded-xl border border-[#eaeaeF] bg-white p-6 text-[#1a1a1e] shadow-xl backdrop:bg-[#1a1a1e]/60" role="dialog" aria-modal="true" aria-labelledby="successModalTitle" aria-describedby="successModalDescription">
+            <h2 id="successModalTitle" class="font-['Cormorant_Garamond',Georgia,serif] text-2xl font-bold">Дякуємо за ваше повідомлення!</h2>
+            <p id="successModalDescription" class="mt-3 leading-6 text-[#5a5a65]">Форма успішно пройшла перевірку. Це демонстраційний режим — повідомлення не передано на сервер</p>
+            <form method="dialog" class="mt-6">
+              <button class="rounded-xl bg-[#cc0033] px-5 py-3 font-semibold text-white hover:bg-[#a30029] motion-safe:transition-colors motion-safe:duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#cc0033] focus-visible:ring-4 focus-visible:ring-[#cc0033]/30" type="submit" autofocus>Закрити</button>
+            </form>
+          </dialog>
         </div>
       </section>
 
@@ -438,5 +499,6 @@
         map.focus();
       });
     </script>
+    <script src="js/validation.js" defer></script>
   </body>
 </html>

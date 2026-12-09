@@ -516,6 +516,17 @@ h3 {
   box-shadow: var(--shadow-card-hover);
 }
 
+#feedbackForm fieldset {
+  border-color: var(--color-text-subtle);
+}
+
+#feedbackForm
+  :is(select, input[type="number"], input[type="text"], input[type="email"], input[type="tel"], textarea):not(
+    [aria-invalid="true"]
+  ):not([data-state="success"]):not(:focus) {
+  border-color: var(--color-text-subtle);
+}
+
 /* ========================================================================
    Contact map
    ======================================================================== */
