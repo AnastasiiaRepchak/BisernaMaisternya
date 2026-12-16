@@ -238,10 +238,6 @@ body:not(.landing-page) .container {
   font-weight: 600;
   line-height: var(--line-small);
   text-align: center;
-  transition:
-    background-color var(--transition-fast),
-    border-color var(--transition-fast),
-    color var(--transition-fast);
 }
 
 .btn-primary {
@@ -394,10 +390,7 @@ body:not(.landing-page) .container {
   border-radius: var(--radius-lg);
   background: var(--color-background);
   box-shadow: var(--shadow-card);
-  transition:
-    border-color var(--transition-fast),
-    box-shadow var(--transition-fast),
-    transform var(--transition-fast);
+  transition: transform var(--transition-fast);
 }
 
 .work-card:hover {
@@ -480,10 +473,7 @@ body:not(.landing-page) .container {
   border-radius: var(--radius-lg);
   background: var(--color-background);
   box-shadow: var(--shadow-card);
-  transition:
-    border-color var(--transition-fast),
-    box-shadow var(--transition-fast),
-    transform var(--transition-fast);
+  transition: transform var(--transition-fast);
 }
 
 .gallery-card:hover {
@@ -631,13 +621,6 @@ body:not(.landing-page) .container {
   border-radius: var(--radius-lg);
   background: var(--color-background);
   box-shadow: var(--shadow-card);
-}
-
-.feature-card,
-.option-card {
-  transition:
-    border-color var(--transition-fast),
-    box-shadow var(--transition-fast);
 }
 
 .feature-card:hover,
@@ -813,6 +796,15 @@ body:not(.landing-page) .container {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+.transition-all {
+  transition-property: transform, opacity;
+}
+
+.transition-colors,
+.transition-shadow {
+  transition-property: none;
 }
 
 .design-shadow {

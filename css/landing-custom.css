@@ -47,6 +47,21 @@
   }
 }
 
+.transition-all {
+  transition-property: transform, opacity;
+}
+
+.transition-colors,
+.transition-shadow {
+  transition-property: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .motion-safe\:transition-colors {
+    transition-property: none;
+  }
+}
+
 .design-shadow {
   box-shadow: var(--shadow-card);
 }
