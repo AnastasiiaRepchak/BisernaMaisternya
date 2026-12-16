@@ -14,6 +14,14 @@
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     >
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    >
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css"
+    >
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="css/style.css">
   </head>
@@ -73,6 +81,12 @@
             <h1 class="hero-title" id="hero-title">
               Автентичні бісерні прикраси ручної роботи з прозорим розрахунком.
             </h1>
+            <p class="hero-typed-line">
+              <span class="hero-typed-sizer" aria-hidden="true">Унікальні аксесуари ручної роботи</span>
+              <span class="hero-typed-output">
+                <span id="typed-text" aria-hidden="true"></span>
+              </span>
+            </p>
             <p class="hero-description">
               Традиційні ґердани, силянки та кризи з чеського бісеру Preciosa.
               Обирайте з наявності або розрахуйте вартість унікальної прикраси
@@ -93,6 +107,190 @@
               alt="Комплект бісерних прикрас у традиційному українському стилі"
               fetchpriority="high"
             >
+          </div>
+        </div>
+      </section>
+
+      <section class="content-section works-block" id="works" aria-labelledby="works-title">
+        <div class="container">
+          <p class="section-badge">Портфоліо майстерні</p>
+          <h2 class="section-title" id="works-title">Наші роботи</h2>
+
+          <div class="swiper works-swiper" aria-label="Слайдер прикрас ручної роботи">
+            <div class="swiper-wrapper">
+              <div class="swiper-slide">
+                <figure class="work-card">
+                  <img
+                    src="assets/images/beadwork (1).jpg"
+                    alt="Бісерна прикраса «Перлинка»"
+                    loading="lazy"
+                  >
+                  <figcaption>«Перлинка»</figcaption>
+                </figure>
+              </div>
+              <div class="swiper-slide">
+                <figure class="work-card">
+                  <img
+                    src="assets/images/beadwork (2).jpg"
+                    alt="Бісерна прикраса «Ранковий цвіт»"
+                    loading="lazy"
+                  >
+                  <figcaption>«Ранковий цвіт»</figcaption>
+                </figure>
+              </div>
+              <div class="swiper-slide">
+                <figure class="work-card">
+                  <img
+                    src="assets/images/beadwork (3).jpg"
+                    alt="Бісерна прикраса «Українська ніч»"
+                    loading="lazy"
+                  >
+                  <figcaption>«Українська ніч»</figcaption>
+                </figure>
+              </div>
+              <div class="swiper-slide">
+                <figure class="work-card">
+                  <img
+                    src="assets/images/beadwork (4).jpg"
+                    alt="Бісерна прикраса «Сонячний орнамент»"
+                    loading="lazy"
+                  >
+                  <figcaption>«Сонячний орнамент»</figcaption>
+                </figure>
+              </div>
+              <div class="swiper-slide">
+                <figure class="work-card">
+                  <img
+                    src="assets/images/beadwork (5).jpg"
+                    alt="Бісерна прикраса «Червона рута»"
+                    loading="lazy"
+                  >
+                  <figcaption>«Червона рута»</figcaption>
+                </figure>
+              </div>
+              <div class="swiper-slide">
+                <figure class="work-card">
+                  <img
+                    src="assets/images/beadwork (6).jpg"
+                    alt="Бісерна прикраса «Традиція»"
+                    loading="lazy"
+                  >
+                  <figcaption>«Традиція»</figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              class="swiper-button-prev"
+              aria-label="Попередня прикраса"
+            ></button>
+            <button
+              type="button"
+              class="swiper-button-next"
+              aria-label="Наступна прикраса"
+            ></button>
+            <div class="swiper-pagination" aria-label="Сторінки слайдера"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-section gallery-block" id="gallery" aria-labelledby="gallery-title">
+        <div class="container">
+          <p class="section-badge">Більше деталей</p>
+          <h2 class="section-title" id="gallery-title">Галерея робіт</h2>
+
+          <div class="gallery-grid">
+            <a
+              class="gallery-card"
+              href="assets/images/beadwork (1).jpg"
+              data-fancybox="bead-gallery"
+              data-caption="«Перлинка» — бісерна прикраса ручної роботи"
+            >
+              <figure>
+                <img
+                  src="assets/images/beadwork (1).jpg"
+                  alt="Бісерна прикраса «Перлинка»"
+                  loading="lazy"
+                >
+                <figcaption>«Перлинка»</figcaption>
+              </figure>
+            </a>
+            <a
+              class="gallery-card"
+              href="assets/images/beadwork (2).jpg"
+              data-fancybox="bead-gallery"
+              data-caption="«Ранковий цвіт» — бісерна прикраса ручної роботи"
+            >
+              <figure>
+                <img
+                  src="assets/images/beadwork (2).jpg"
+                  alt="Бісерна прикраса «Ранковий цвіт»"
+                  loading="lazy"
+                >
+                <figcaption>«Ранковий цвіт»</figcaption>
+              </figure>
+            </a>
+            <a
+              class="gallery-card"
+              href="assets/images/beadwork (3).jpg"
+              data-fancybox="bead-gallery"
+              data-caption="«Українська ніч» — бісерна прикраса ручної роботи"
+            >
+              <figure>
+                <img
+                  src="assets/images/beadwork (3).jpg"
+                  alt="Бісерна прикраса «Українська ніч»"
+                  loading="lazy"
+                >
+                <figcaption>«Українська ніч»</figcaption>
+              </figure>
+            </a>
+            <a
+              class="gallery-card"
+              href="assets/images/beadwork (4).jpg"
+              data-fancybox="bead-gallery"
+              data-caption="«Сонячний орнамент» — бісерна прикраса ручної роботи"
+            >
+              <figure>
+                <img
+                  src="assets/images/beadwork (4).jpg"
+                  alt="Бісерна прикраса «Сонячний орнамент»"
+                  loading="lazy"
+                >
+                <figcaption>«Сонячний орнамент»</figcaption>
+              </figure>
+            </a>
+            <a
+              class="gallery-card"
+              href="assets/images/beadwork (5).jpg"
+              data-fancybox="bead-gallery"
+              data-caption="«Червона рута» — бісерна прикраса ручної роботи"
+            >
+              <figure>
+                <img
+                  src="assets/images/beadwork (5).jpg"
+                  alt="Бісерна прикраса «Червона рута»"
+                  loading="lazy"
+                >
+                <figcaption>«Червона рута»</figcaption>
+              </figure>
+            </a>
+            <a
+              class="gallery-card"
+              href="assets/images/beadwork (6).jpg"
+              data-fancybox="bead-gallery"
+              data-caption="«Традиція» — бісерна прикраса ручної роботи"
+            >
+              <figure>
+                <img
+                  src="assets/images/beadwork (6).jpg"
+                  alt="Бісерна прикраса «Традиція»"
+                  loading="lazy"
+                >
+                <figcaption>«Традиція»</figcaption>
+              </figure>
+            </a>
           </div>
         </div>
       </section>
@@ -131,7 +329,7 @@
               <img class="card-icon" src="assets/icons/icon_catalog.svg" alt="" width="214" height="181" loading="lazy">
               <h3 class="card-title">Готові прикраси</h3>
               <p class="card-desc">Перегляньте готові прикраси з бісеру та оберіть ту, що відгукується саме вам.</p>
-              <a class="btn btn-primary" href="#catalog">Переглянути каталог</a>
+              <a class="btn btn-primary" href="#works">Переглянути каталог</a>
             </article>
             <article class="option-card" id="calculator">
               <img class="card-icon" src="assets/icons/icon_calculation.svg" alt="" width="155" height="186" loading="lazy">
@@ -334,5 +532,9 @@
         </div>
       </div>
     </footer>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+    <script src="js/media-components.js"></script>
   </body>
 </html>
