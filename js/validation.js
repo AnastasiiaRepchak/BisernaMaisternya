@@ -1,4 +1,7 @@
-const form = document.getElementById("feedbackForm");
+(() => {
+  "use strict";
+
+  const form = document.getElementById("feedbackForm");
 const product = document.getElementById("product");
 const length = document.getElementById("length");
 const complexityRadios = Array.from(form.querySelectorAll('input[name="Складність"]'));
@@ -313,7 +316,14 @@ form.addEventListener("submit", (event) => {
     return;
   }
 
-  successModal.showModal();
+  if (form.dataset.calculatorValid !== "true") {
+    return;
+  }
+
+  if (!successModal.open) {
+    successModal.showModal();
+  }
 });
 submitButton.disabled = false;
 javascriptRequiredMessage.hidden = true;
+})();

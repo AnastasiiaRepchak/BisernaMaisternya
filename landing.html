@@ -213,71 +213,191 @@
             class="mx-auto mt-8 grid w-full max-w-7xl min-w-0 grid-cols-1 gap-4 md:grid-cols-2 md:gap-6"
           >
             <div class="flex min-w-0 flex-col gap-4">
-              <fieldset class="min-w-0 rounded-xl border border-[#eaeaeF] p-4 sm:p-6">
-                <legend class="px-2 font-['Cormorant_Garamond',Georgia,serif] text-2xl font-bold">Параметри виробу</legend>
-                <div class="mt-3 space-y-4">
-                <div>
-                  <label class="mb-2 block text-sm font-semibold" for="product">Тип прикраси</label>
-                  <select
-                    class="min-h-12 w-full rounded-xl border border-[#eaeaeF] bg-white px-4 text-base text-[#1a1a1e] transition-colors duration-200 hover:border-[#8e8e93] focus:border-[#cc0033] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#cc0033] focus-visible:ring-2 focus-visible:ring-[#cc0033] focus-visible:ring-offset-2 aria-[invalid=true]:border-[#cc0033] aria-[invalid=true]:bg-[#fff6f8] aria-[invalid=true]:ring-2 aria-[invalid=true]:ring-[#cc0033] data-[state=success]:border-[#5a5a65] data-[state=success]:bg-[#f9f9fb] data-[state=success]:ring-2 data-[state=success]:ring-[#5a5a65]"
-                    id="product"
-                    name="Тип прикраси"
-                    aria-describedby="product-error"
-                    aria-invalid="false"
-                    required
-                  >
-                    <option value="Ґердан">Ґердан</option>
-                    <option value="Силянка">Силянка</option>
-                    <option value="Криза">Криза</option>
-                    <option value="Браслет">Браслет</option>
-                  </select>
-                  <p id="product-error" class="mt-1 min-h-5 text-sm text-[#cc0033] data-[state=success]:text-[#1a1a1e]" aria-live="polite"></p>
-                </div>
-                <div>
-                  <label class="mb-2 block text-sm font-semibold" for="length">Розмір / довжина (см)</label>
-                  <input
-                    class="min-h-12 w-full rounded-xl border border-[#eaeaeF] bg-white px-4 text-base text-[#1a1a1e] transition-colors duration-200 hover:border-[#8e8e93] focus:border-[#cc0033] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#cc0033] focus-visible:ring-2 focus-visible:ring-[#cc0033] focus-visible:ring-offset-2 aria-[invalid=true]:border-[#cc0033] aria-[invalid=true]:bg-[#fff6f8] aria-[invalid=true]:ring-2 aria-[invalid=true]:ring-[#cc0033] data-[state=success]:border-[#5a5a65] data-[state=success]:bg-[#f9f9fb] data-[state=success]:ring-2 data-[state=success]:ring-[#5a5a65]"
-                    id="length"
-                    name="Розмір (см)"
-                    type="number"
-                    min="5"
-                    max="100"
-                    value="20"
-                    inputmode="numeric"
-                    aria-describedby="length-error"
-                    aria-invalid="false"
-                    required
-                  >
-                  <p id="length-error" class="mt-1 min-h-5 text-sm text-[#cc0033] data-[state=success]:text-[#1a1a1e]" aria-live="polite"></p>
-                </div>
-                <fieldset aria-describedby="complexity-error">
-                  <legend class="mb-2 block text-sm font-semibold">Складність орнаменту</legend>
-                  <div class="space-y-2">
-                    <label class="flex min-h-11 items-center gap-3 rounded-lg px-2" for="complexity-simple">
-                      <input id="complexity-simple" class="h-5 w-5 accent-[#cc0033] transition-shadow focus-visible:ring-2 focus-visible:ring-[#cc0033] focus-visible:ring-offset-2 aria-[invalid=true]:outline aria-[invalid=true]:outline-2 aria-[invalid=true]:outline-[#cc0033] data-[state=success]:accent-[#5a5a65]" type="radio" name="Складність" value="Проста" aria-describedby="complexity-error" aria-invalid="false" checked>
-                      <span>Проста — лаконічний візерунок</span>
-                    </label>
-                    <label class="flex min-h-11 items-center gap-3 rounded-lg px-2" for="complexity-medium">
-                      <input id="complexity-medium" class="h-5 w-5 accent-[#cc0033] transition-shadow focus-visible:ring-2 focus-visible:ring-[#cc0033] focus-visible:ring-offset-2 aria-[invalid=true]:outline aria-[invalid=true]:outline-2 aria-[invalid=true]:outline-[#cc0033] data-[state=success]:accent-[#5a5a65]" type="radio" name="Складність" value="Середня" aria-describedby="complexity-error" aria-invalid="false">
-                      <span>Середня — деталізований орнамент</span>
-                    </label>
-                    <label class="flex min-h-11 items-center gap-3 rounded-lg px-2" for="complexity-high">
-                      <input id="complexity-high" class="h-5 w-5 accent-[#cc0033] transition-shadow focus-visible:ring-2 focus-visible:ring-[#cc0033] focus-visible:ring-offset-2 aria-[invalid=true]:outline aria-[invalid=true]:outline-2 aria-[invalid=true]:outline-[#cc0033] data-[state=success]:accent-[#5a5a65]" type="radio" name="Складність" value="Висока" aria-describedby="complexity-error" aria-invalid="false">
-                      <span>Висока — індивідуальний складний візерунок</span>
-                    </label>
+              <section
+                id="bead-calculator"
+                class="min-w-0 rounded-xl border border-[#eaeaeF] bg-white p-4 sm:p-6"
+                aria-labelledby="bead-calculator-title"
+              >
+                <h3
+                  id="bead-calculator-title"
+                  class="font-['Cormorant_Garamond',Georgia,serif] text-2xl font-bold"
+                >
+                  Параметри виробу
+                </h3>
+                <div class="mt-4 space-y-5">
+                  <div>
+                    <label class="mb-2 block text-sm font-semibold" for="product">Тип виробу</label>
+                    <select
+                      class="min-h-12 w-full rounded-xl border border-[#eaeaeF] bg-white px-4 text-base text-[#1a1a1e] transition-colors duration-200 hover:border-[#8e8e93] focus:border-[#cc0033] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#cc0033] focus-visible:ring-2 focus-visible:ring-[#cc0033] focus-visible:ring-offset-2 aria-[invalid=true]:border-[#cc0033] aria-[invalid=true]:bg-[#fff6f8] aria-[invalid=true]:ring-2 aria-[invalid=true]:ring-[#cc0033]"
+                      id="product"
+                      name="Тип виробу"
+                      aria-describedby="product-error"
+                      aria-invalid="false"
+                      required
+                    >
+                      <option value="Ґердан">Ґердан</option>
+                      <option value="Кольє">Кольє</option>
+                      <option value="Чокер">Чокер</option>
+                      <option value="Браслет">Браслет</option>
+                    </select>
+                    <p id="product-error" class="mt-1 min-h-5 text-sm text-[#cc0033]" aria-live="polite"></p>
                   </div>
-                  <p id="complexity-error" class="mt-1 min-h-5 text-sm text-[#cc0033] data-[state=success]:text-[#1a1a1e]" aria-live="polite"></p>
-                </fieldset>
+
+                  <div>
+                    <label class="mb-2 block text-sm font-semibold" for="length">Довжина виробу</label>
+                    <div class="relative">
+                      <input
+                        class="min-h-12 w-full rounded-xl border border-[#eaeaeF] bg-white px-4 pr-14 text-base text-[#1a1a1e] transition-colors duration-200 hover:border-[#8e8e93] focus:border-[#cc0033] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#cc0033] focus-visible:ring-2 focus-visible:ring-[#cc0033] focus-visible:ring-offset-2 aria-[invalid=true]:border-[#cc0033] aria-[invalid=true]:bg-[#fff6f8] aria-[invalid=true]:ring-2 aria-[invalid=true]:ring-[#cc0033]"
+                        id="length"
+                        name="Довжина (см)"
+                        type="number"
+                        min="5"
+                        max="100"
+                        step="1"
+                        value="45"
+                        inputmode="numeric"
+                        aria-describedby="length-hint length-error"
+                        aria-invalid="false"
+                        required
+                      >
+                      <span class="pointer-events-none absolute inset-y-0 right-4 flex items-center text-sm text-[#5a5a65]" aria-hidden="true">см</span>
+                    </div>
+                    <p id="length-hint" class="mt-1 text-sm text-[#5a5a65]">Допустима довжина залежить від типу виробу.</p>
+                    <p id="length-error" class="mt-1 min-h-5 text-sm text-[#cc0033]" aria-live="polite"></p>
+                  </div>
+
+                  <fieldset aria-describedby="bead-type-error">
+                    <legend class="mb-2 block text-sm font-semibold">Тип бісеру</legend>
+                    <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                      <label class="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-[#eaeaeF] px-4 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[#cc0033] has-[:checked]:border-[#cc0033] has-[:checked]:bg-[#fff6f8]" for="bead-standard">
+                        <input
+                          id="bead-standard"
+                          class="h-5 w-5 accent-[#cc0033]"
+                          type="radio"
+                          name="Тип бісеру"
+                          value="Стандартний"
+                          aria-describedby="bead-type-error"
+                          checked
+                        >
+                        <span>Стандартний</span>
+                      </label>
+                      <label class="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-[#eaeaeF] px-4 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[#cc0033] has-[:checked]:border-[#cc0033] has-[:checked]:bg-[#fff6f8]" for="bead-premium">
+                        <input
+                          id="bead-premium"
+                          class="h-5 w-5 accent-[#cc0033]"
+                          type="radio"
+                          name="Тип бісеру"
+                          value="Преміальний"
+                          aria-describedby="bead-type-error"
+                        >
+                        <span>Преміальний</span>
+                      </label>
+                    </div>
+                    <p id="bead-type-error" class="mt-1 min-h-5 text-sm text-[#cc0033]" aria-live="polite"></p>
+                  </fieldset>
+
+                  <fieldset aria-describedby="complexity-error">
+                    <legend class="mb-2 block text-sm font-semibold">Складність плетіння</legend>
+                    <div class="grid grid-cols-1 gap-2 sm:grid-cols-3">
+                      <label class="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-[#eaeaeF] px-3 py-2 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[#cc0033] has-[:checked]:border-[#cc0033] has-[:checked]:bg-[#fff6f8]" for="complexity-simple">
+                        <input id="complexity-simple" class="h-5 w-5 shrink-0 accent-[#cc0033]" type="radio" name="Складність" value="Проста" aria-describedby="complexity-error" aria-invalid="false" checked>
+                        <span>Проста</span>
+                      </label>
+                      <label class="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-[#eaeaeF] px-3 py-2 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[#cc0033] has-[:checked]:border-[#cc0033] has-[:checked]:bg-[#fff6f8]" for="complexity-medium">
+                        <input id="complexity-medium" class="h-5 w-5 shrink-0 accent-[#cc0033]" type="radio" name="Складність" value="Середня" aria-describedby="complexity-error" aria-invalid="false">
+                        <span>Середня</span>
+                      </label>
+                      <label class="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-[#eaeaeF] px-3 py-2 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[#cc0033] has-[:checked]:border-[#cc0033] has-[:checked]:bg-[#fff6f8]" for="complexity-high">
+                        <input id="complexity-high" class="h-5 w-5 shrink-0 accent-[#cc0033]" type="radio" name="Складність" value="Складна" aria-describedby="complexity-error" aria-invalid="false">
+                        <span>Складна</span>
+                      </label>
+                    </div>
+                    <p id="complexity-error" class="mt-1 min-h-5 text-sm text-[#cc0033]" aria-live="polite"></p>
+                  </fieldset>
+
+                  <fieldset aria-describedby="decor-hint decor-error">
+                    <legend class="mb-2 block text-sm font-semibold">Додатковий декор</legend>
+                    <label class="flex min-h-12 cursor-pointer items-center justify-between gap-4 rounded-xl border border-[#eaeaeF] px-4 py-3 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[#cc0033] has-[:checked]:border-[#cc0033] has-[:checked]:bg-[#fff6f8]" for="additional-decor">
+                      <span>
+                        <span class="block text-sm font-semibold">Додати декор</span>
+                        <span id="decor-hint" class="mt-1 block text-sm leading-5 text-[#5a5a65]">Стрази, підвіски або інші елементи.</span>
+                      </span>
+                      <input
+                        id="additional-decor"
+                        class="h-6 w-6 shrink-0 accent-[#cc0033]"
+                        type="checkbox"
+                        name="Додатковий декор"
+                        value="Так"
+                        aria-describedby="decor-hint decor-error"
+                      >
+                    </label>
+                    <p id="decor-error" class="mt-1 min-h-5 text-sm text-[#cc0033]" aria-live="polite"></p>
+                  </fieldset>
+
+                  <div>
+                    <label class="mb-2 block text-sm font-semibold" for="quantity">Кількість виробів</label>
+                    <div class="grid grid-cols-[3rem_minmax(0,1fr)_3rem]">
+                      <button
+                        id="quantity-decrease"
+                        class="flex min-h-12 items-center justify-center rounded-l-xl border border-r-0 border-[#eaeaeF] bg-[#f9f9fb] text-xl font-semibold text-[#1a1a1e] transition-colors hover:border-[#5a5a65] hover:bg-white focus-visible:z-10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#cc0033]"
+                        type="button"
+                        aria-label="Зменшити кількість"
+                      >
+                        −
+                      </button>
+                      <input
+                        class="min-h-12 min-w-0 border border-[#eaeaeF] bg-white text-center text-base text-[#1a1a1e] transition-colors hover:border-[#8e8e93] focus:border-[#cc0033] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#cc0033] aria-[invalid=true]:border-[#cc0033] aria-[invalid=true]:bg-[#fff6f8]"
+                        id="quantity"
+                        name="Кількість"
+                        type="number"
+                        min="1"
+                        max="20"
+                        step="1"
+                        value="1"
+                        inputmode="numeric"
+                        aria-describedby="quantity-hint quantity-error"
+                        aria-invalid="false"
+                        required
+                      >
+                      <button
+                        id="quantity-increase"
+                        class="flex min-h-12 items-center justify-center rounded-r-xl border border-l-0 border-[#eaeaeF] bg-[#f9f9fb] text-xl font-semibold text-[#1a1a1e] transition-colors hover:border-[#5a5a65] hover:bg-white focus-visible:z-10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#cc0033]"
+                        type="button"
+                        aria-label="Збільшити кількість"
+                      >
+                        +
+                      </button>
+                    </div>
+                    <p id="quantity-hint" class="mt-1 text-sm text-[#5a5a65]">Від 1 до 20 виробів.</p>
+                    <p id="quantity-error" class="mt-1 min-h-5 text-sm text-[#cc0033]" aria-live="polite"></p>
+                  </div>
                 </div>
-              </fieldset>
-              <section class="rounded-xl bg-[#ffcc66] p-4 sm:p-6" aria-labelledby="estimate-title">
+              </section>
+
+              <section
+                id="calculator-result"
+                class="rounded-xl bg-[#ffcc66] p-4 sm:p-6"
+                aria-labelledby="estimate-title"
+                aria-live="polite"
+              >
                 <h3 id="estimate-title" class="font-['Cormorant_Garamond',Georgia,serif] text-2xl font-bold">Попередня оцінка</h3>
-                <p class="mt-3 text-4xl font-bold text-[#1a1a1e]">Від 1 800 ₴</p>
-                <p class="mt-3 text-sm leading-6 text-[#1a1a1e]">
-                  Орієнтир для виробу ручної роботи. Точна вартість залежить від обраного типу, розміру, матеріалів і деталізації та буде підтверджена після заявки.
-                </p>
-                <p class="mt-3 text-sm font-medium text-[#1a1a1e]">
-                  Ця базова оцінка не змінюється автоматично при виборі параметрів.
+                <p class="mt-3 text-4xl font-bold text-[#1a1a1e]" id="total-price">Вартість уточнюється</p>
+                <dl class="mt-4 grid gap-2 text-sm leading-6 text-[#1a1a1e]">
+                  <div class="flex justify-between gap-4 border-b border-[#1a1a1e]/15 pb-2">
+                    <dt>Кількість:</dt>
+                    <dd class="font-semibold" id="result-quantity">1 виріб</dd>
+                  </div>
+                  <div class="flex justify-between gap-4 border-b border-[#1a1a1e]/15 pb-2">
+                    <dt>Ціна за виріб:</dt>
+                    <dd class="font-semibold" id="item-price">Не розраховано</dd>
+                  </div>
+                  <div class="flex justify-between gap-4">
+                    <dt>Загальна вартість:</dt>
+                    <dd class="font-semibold" id="total-price-value">Не розраховано</dd>
+                  </div>
+                </dl>
+                <p class="mt-4 text-sm leading-6 text-[#1a1a1e]">
+                  Точна вартість залежить від параметрів виробу та буде підтверджена майстринею після заявки.
                 </p>
               </section>
             </div>
@@ -500,5 +620,6 @@
       });
     </script>
     <script src="js/validation.js" defer></script>
+    <script src="js/calculator.js" defer></script>
   </body>
 </html>
