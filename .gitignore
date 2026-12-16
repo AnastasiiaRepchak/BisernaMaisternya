@@ -1,0 +1,31 @@
+# Dependencies
+/node_modules/
+
+# Package-manager logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# Local environment and deployment metadata
+.env
+.env.*
+!.env.example
+.vercel/
+
+# Temporary files and generated test data
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+/tmp/
+/temp/
+/coverage/
+/.cache/
+
+# Operating-system files
+.DS_Store
+Thumbs.db
+Desktop.ini

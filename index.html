@@ -8,22 +8,22 @@
       content="Автентичні українські бісерні прикраси ручної роботи. Оберіть готову прикрасу або створіть власну."
     >
     <title>Бісерна майстерня — Головна</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      as="image"
+      href="assets/images/hero_bg-1200.webp"
+      imagesrcset="
+        assets/images/hero_bg-640.webp 640w,
+        assets/images/hero_bg-960.webp 960w,
+        assets/images/hero_bg-1200.webp 1200w
+      "
+      imagesizes="(min-width: 768px) 50vw, 100vw"
+      fetchpriority="high"
     >
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
-    >
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css"
-    >
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="preload" href="assets/fonts/plus-jakarta-sans-variable-cyrillic-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/cormorant-garamond-600-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/index.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="css/index.css"></noscript>
   </head>
   <body>
     <header class="site-header">
@@ -31,7 +31,10 @@
         class="container flex min-h-[4.5rem] items-center justify-between gap-3 py-3 lg:gap-6"
       >
         <a class="logo" href="#home" aria-label="Бісерна майстерня — на головну">
-          <img src="assets/logo/logo.png" alt="Бісерна майстерня">
+          <picture>
+            <source srcset="assets/logo/logo.webp" type="image/webp">
+            <img src="assets/logo/logo.png" alt="Бісерна майстерня" width="240" height="240">
+          </picture>
         </a>
 
         <nav class="ml-auto min-w-0 flex-1" aria-label="Головна навігація">
@@ -103,8 +106,17 @@
           </div>
           <div class="hero-image">
             <img
-              src="assets/images/hero_bg.png"
+              src="assets/images/hero_bg.webp"
+              srcset="
+                assets/images/hero_bg-640.webp 640w,
+                assets/images/hero_bg-960.webp 960w,
+                assets/images/hero_bg-1200.webp 1200w
+              "
+              sizes="(min-width: 768px) 50vw, 100vw"
               alt="Комплект бісерних прикрас у традиційному українському стилі"
+              width="1200"
+              height="674"
+              loading="eager"
               fetchpriority="high"
             >
           </div>
@@ -121,8 +133,12 @@
               <div class="swiper-slide">
                 <figure class="work-card">
                   <img
-                    src="assets/images/beadwork (1).jpg"
+                    src="assets/images/beadwork (1).webp"
+                    srcset="assets/images/beadwork%20(1)-400.webp 400w, assets/images/beadwork%20(1)-600.webp 600w, assets/images/beadwork%20(1)-800.webp 800w"
+                    sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                     alt="Бісерна прикраса «Перлинка»"
+                    width="800"
+                    height="521"
                     loading="lazy"
                   >
                   <figcaption>«Перлинка»</figcaption>
@@ -131,8 +147,12 @@
               <div class="swiper-slide">
                 <figure class="work-card">
                   <img
-                    src="assets/images/beadwork (2).jpg"
+                    src="assets/images/beadwork (2).webp"
+                    srcset="assets/images/beadwork%20(2)-400.webp 400w, assets/images/beadwork%20(2)-600.webp 600w, assets/images/beadwork%20(2)-800.webp 800w"
+                    sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                     alt="Бісерна прикраса «Ранковий цвіт»"
+                    width="800"
+                    height="522"
                     loading="lazy"
                   >
                   <figcaption>«Ранковий цвіт»</figcaption>
@@ -141,8 +161,12 @@
               <div class="swiper-slide">
                 <figure class="work-card">
                   <img
-                    src="assets/images/beadwork (3).jpg"
+                    src="assets/images/beadwork (3).webp"
+                    srcset="assets/images/beadwork%20(3)-400.webp 400w, assets/images/beadwork%20(3)-600.webp 600w, assets/images/beadwork%20(3)-800.webp 800w"
+                    sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                     alt="Бісерна прикраса «Українська ніч»"
+                    width="800"
+                    height="536"
                     loading="lazy"
                   >
                   <figcaption>«Українська ніч»</figcaption>
@@ -151,8 +175,12 @@
               <div class="swiper-slide">
                 <figure class="work-card">
                   <img
-                    src="assets/images/beadwork (4).jpg"
+                    src="assets/images/beadwork (4).webp"
+                    srcset="assets/images/beadwork%20(4)-400.webp 400w, assets/images/beadwork%20(4)-600.webp 600w, assets/images/beadwork%20(4)-800.webp 800w"
+                    sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                     alt="Бісерна прикраса «Сонячний орнамент»"
+                    width="800"
+                    height="531"
                     loading="lazy"
                   >
                   <figcaption>«Сонячний орнамент»</figcaption>
@@ -161,8 +189,12 @@
               <div class="swiper-slide">
                 <figure class="work-card">
                   <img
-                    src="assets/images/beadwork (5).jpg"
+                    src="assets/images/beadwork (5).webp"
+                    srcset="assets/images/beadwork%20(5)-400.webp 400w, assets/images/beadwork%20(5)-600.webp 600w, assets/images/beadwork%20(5)-800.webp 800w"
+                    sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                     alt="Бісерна прикраса «Червона рута»"
+                    width="800"
+                    height="561"
                     loading="lazy"
                   >
                   <figcaption>«Червона рута»</figcaption>
@@ -171,8 +203,12 @@
               <div class="swiper-slide">
                 <figure class="work-card">
                   <img
-                    src="assets/images/beadwork (6).jpg"
+                    src="assets/images/beadwork (6).webp"
+                    srcset="assets/images/beadwork%20(6)-400.webp 400w, assets/images/beadwork%20(6)-600.webp 600w, assets/images/beadwork%20(6)-800.webp 800w"
+                    sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                     alt="Бісерна прикраса «Традиція»"
+                    width="793"
+                    height="800"
                     loading="lazy"
                   >
                   <figcaption>«Традиція»</figcaption>
@@ -203,14 +239,18 @@
           <div class="gallery-grid">
             <a
               class="gallery-card"
-              href="assets/images/beadwork (1).jpg"
+              href="assets/images/beadwork (1).webp"
               data-fancybox="bead-gallery"
               data-caption="«Перлинка» — бісерна прикраса ручної роботи"
             >
               <figure>
                 <img
-                  src="assets/images/beadwork (1).jpg"
+                  src="assets/images/beadwork (1).webp"
+                  srcset="assets/images/beadwork%20(1)-400.webp 400w, assets/images/beadwork%20(1)-600.webp 600w, assets/images/beadwork%20(1)-800.webp 800w"
+                  sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                   alt="Бісерна прикраса «Перлинка»"
+                  width="800"
+                  height="521"
                   loading="lazy"
                 >
                 <figcaption>«Перлинка»</figcaption>
@@ -218,14 +258,18 @@
             </a>
             <a
               class="gallery-card"
-              href="assets/images/beadwork (2).jpg"
+              href="assets/images/beadwork (2).webp"
               data-fancybox="bead-gallery"
               data-caption="«Ранковий цвіт» — бісерна прикраса ручної роботи"
             >
               <figure>
                 <img
-                  src="assets/images/beadwork (2).jpg"
+                  src="assets/images/beadwork (2).webp"
+                  srcset="assets/images/beadwork%20(2)-400.webp 400w, assets/images/beadwork%20(2)-600.webp 600w, assets/images/beadwork%20(2)-800.webp 800w"
+                  sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                   alt="Бісерна прикраса «Ранковий цвіт»"
+                  width="800"
+                  height="522"
                   loading="lazy"
                 >
                 <figcaption>«Ранковий цвіт»</figcaption>
@@ -233,14 +277,18 @@
             </a>
             <a
               class="gallery-card"
-              href="assets/images/beadwork (3).jpg"
+              href="assets/images/beadwork (3).webp"
               data-fancybox="bead-gallery"
               data-caption="«Українська ніч» — бісерна прикраса ручної роботи"
             >
               <figure>
                 <img
-                  src="assets/images/beadwork (3).jpg"
+                  src="assets/images/beadwork (3).webp"
+                  srcset="assets/images/beadwork%20(3)-400.webp 400w, assets/images/beadwork%20(3)-600.webp 600w, assets/images/beadwork%20(3)-800.webp 800w"
+                  sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                   alt="Бісерна прикраса «Українська ніч»"
+                  width="800"
+                  height="536"
                   loading="lazy"
                 >
                 <figcaption>«Українська ніч»</figcaption>
@@ -248,14 +296,18 @@
             </a>
             <a
               class="gallery-card"
-              href="assets/images/beadwork (4).jpg"
+              href="assets/images/beadwork (4).webp"
               data-fancybox="bead-gallery"
               data-caption="«Сонячний орнамент» — бісерна прикраса ручної роботи"
             >
               <figure>
                 <img
-                  src="assets/images/beadwork (4).jpg"
+                  src="assets/images/beadwork (4).webp"
+                  srcset="assets/images/beadwork%20(4)-400.webp 400w, assets/images/beadwork%20(4)-600.webp 600w, assets/images/beadwork%20(4)-800.webp 800w"
+                  sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                   alt="Бісерна прикраса «Сонячний орнамент»"
+                  width="800"
+                  height="531"
                   loading="lazy"
                 >
                 <figcaption>«Сонячний орнамент»</figcaption>
@@ -263,14 +315,18 @@
             </a>
             <a
               class="gallery-card"
-              href="assets/images/beadwork (5).jpg"
+              href="assets/images/beadwork (5).webp"
               data-fancybox="bead-gallery"
               data-caption="«Червона рута» — бісерна прикраса ручної роботи"
             >
               <figure>
                 <img
-                  src="assets/images/beadwork (5).jpg"
+                  src="assets/images/beadwork (5).webp"
+                  srcset="assets/images/beadwork%20(5)-400.webp 400w, assets/images/beadwork%20(5)-600.webp 600w, assets/images/beadwork%20(5)-800.webp 800w"
+                  sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                   alt="Бісерна прикраса «Червона рута»"
+                  width="800"
+                  height="561"
                   loading="lazy"
                 >
                 <figcaption>«Червона рута»</figcaption>
@@ -278,14 +334,18 @@
             </a>
             <a
               class="gallery-card"
-              href="assets/images/beadwork (6).jpg"
+              href="assets/images/beadwork (6).webp"
               data-fancybox="bead-gallery"
               data-caption="«Традиція» — бісерна прикраса ручної роботи"
             >
               <figure>
                 <img
-                  src="assets/images/beadwork (6).jpg"
+                  src="assets/images/beadwork (6).webp"
+                  srcset="assets/images/beadwork%20(6)-400.webp 400w, assets/images/beadwork%20(6)-600.webp 600w, assets/images/beadwork%20(6)-800.webp 800w"
+                  sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                   alt="Бісерна прикраса «Традиція»"
+                  width="793"
+                  height="800"
                   loading="lazy"
                 >
                 <figcaption>«Традиція»</figcaption>
@@ -363,8 +423,16 @@
         <div class="container about-inner">
           <figure class="about-image">
             <img
-              src="assets/images/hero_bg.png"
+              src="assets/images/hero_bg.webp"
+              srcset="
+                assets/images/hero_bg-640.webp 640w,
+                assets/images/hero_bg-960.webp 960w,
+                assets/images/hero_bg-1200.webp 1200w
+              "
+              sizes="(min-width: 768px) 50vw, 100vw"
               alt="Бісерні прикраси, створені вручну"
+              width="1200"
+              height="674"
               loading="lazy"
             >
             <figcaption class="image-caption">Бісер, орнамент і терпляча ручна робота.</figcaption>
@@ -463,7 +531,10 @@
               href="#home"
               aria-label="Бісерна майстерня — на головну"
             >
-              <img src="assets/logo/logo.png" alt="Бісерна майстерня">
+              <picture>
+                <source srcset="assets/logo/logo.webp" type="image/webp">
+                <img src="assets/logo/logo.png" alt="Бісерна майстерня" width="240" height="240">
+              </picture>
             </a>
             <h2 class="font-sans font-semibold text-[#1a1a1e]" id="footer-brand-title">Прикраси з українською душею</h2>
             <p class="text-sm leading-relaxed text-[#5a5a65]">Автентичні бісерні прикраси ручної роботи. Створено вручну. Збережено з любов'ю.</p>
@@ -532,9 +603,6 @@
         </div>
       </div>
     </footer>
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
-    <script src="js/media-components.js"></script>
+    <script defer src="js/media-components.js"></script>
   </body>
 </html>
